@@ -51,17 +51,23 @@ public enum MultiSportWeekEditor {
 
     /// Gemeldete Pause: Ihre Tage (`inPause`) werden wie "keine Zeit" zum Ruhetag, das Geplante wird gemerkt. Tage, die
     /// eine Pause so gesetzt hatte und die nicht mehr in ihr liegen (Pause früher beendet oder gelöscht), bekommen ihr
-    /// Training zurück. Von Hand gesetzte Tage ohne Zeit bleiben, wie sie sind.
-    public static func applyPause(_ plan: WeekPlanV2, inPause: (String) -> Bool) -> WeekPlanV2 {
+    /// Training zurück. Von Hand gesetzte Tage ohne Zeit bleiben, wie sie sind. `label` steht an den Tagen der Pause
+    /// ("Krank", "Verletzt", …); ändert sich der Grund, ziehen schon markierte Tage nach.
+    public static func applyPause(_ plan: WeekPlanV2, inPause: (String) -> Bool, label: String? = nil) -> WeekPlanV2 {
+        let label = label ?? String(localized: "Gemeldete Pause")
         var copy = plan
         for index in copy.days.indices {
             let day = copy.days[index]
             if inPause(day.date), !day.isUnavailable {
                 copy = update(copy, day.date) { paused in
                     paused.contentBeforeUnavailable = paused.isRestDay ? nil : paused.content
-                    paused.content = .rest(focus: String(localized: "Gemeldete Pause"))
+                    paused.content = .rest(focus: label)
                     paused.isUnavailable = true
                     paused.isPause = true
+                }
+            } else if inPause(day.date), day.isPause, day.focus != label {
+                copy = update(copy, day.date) { paused in
+                    paused.content = .rest(focus: label)
                 }
             } else if day.isPause, !inPause(day.date) {
                 copy = clearUnavailable(copy, date: day.date)

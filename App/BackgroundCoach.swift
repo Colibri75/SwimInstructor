@@ -208,6 +208,8 @@ final class BackgroundCoach: ObservableObject {
         // Morgens zuerst die 14 Tage: Der Plan für heute richtet sich danach und folgt auf ihre Antwort.
         if await requestReplan(now: now) { return }
         await requestTodayAhead(now: now, workouts: reading.allWorkouts)
+        // In der gemeldeten Pause nichts vorab holen: Der Tag danach wird erst neu abgestimmt, dann gibt es seinen Plan.
+        guard !weekLoader.isPausedToday else { return }
         // Erledigt oder heute nichts geplant (Ruhetag, keine Zeit): den Plan für morgen holen.
         let nothingToday = weekLoader.day(on: today).map { $0.sessions.isEmpty || $0.isUnavailable } ?? true
         guard let tomorrow = weekCalendar.addingDays(1, to: today), nothingToday || isTrainingDone(today, workouts: reading.allWorkouts, now: now) else {
@@ -264,6 +266,7 @@ final class BackgroundCoach: ObservableObject {
     /// nicht bei offener App (dort steht es in Aktuell). Nachts wartet sie bis zur Uhrzeit des Morgenplans.
     private func notifyPlanChange(_ report: PlanChangeReport, date: String) {
         guard preferences.planChanges,
+              !weekLoader.isPaused(date),
               UIApplication.shared.applicationState != .active,
               let notice = CoachNotices.planChanged(report, on: date, calendar: weekCalendar) else { return }
         let now = Date()
@@ -283,6 +286,7 @@ final class BackgroundCoach: ObservableObject {
         let calendar = Calendar.current
         // Gregorianisch: 2 ist Montag, 3 Dienstag.
         guard preferences.weeklyCourse,
+              !weekLoader.isPausedToday,
               [2, 3].contains(calendar.component(.weekday, from: now)),
               calendar.component(.hour, from: now) >= Self.todayAheadFromHour,
               let course = courseProvider(),
@@ -329,6 +333,7 @@ final class BackgroundCoach: ObservableObject {
         guard let plan, loader.acceptTodayAhead(plan, target: target) else { return }
         updateGlance()
         guard preferences.morningPlan,
+              !weekLoader.isPaused(plan.date),
               UIApplication.shared.applicationState != .active,
               let notice = CoachNotices.morningPlan(plan) else { return }
         // Vor der eingestellten Uhrzeit dann, danach sofort.
@@ -429,16 +434,34 @@ final class BackgroundCoach: ObservableObject {
         center.removeDeliveredNotifications(withIdentifiers: [id])
     }
 
-    /// Steht der Plan für morgen fest, kommt er morgen zur eingestellten Uhrzeit; sonst keine Morgen-Mitteilung.
+    /// Steht der Plan für morgen fest, kommt er morgen zur eingestellten Uhrzeit; sonst keine Morgen-Mitteilung. An den
+    /// Tagen einer gemeldeten Pause kommt keine: Eine schon gestellte für heute oder morgen wird zurückgenommen.
     func scheduleMorningNotice() {
-        guard let tomorrow = weekCalendar.addingDays(1, to: weekLoader.todayKey) else { return }
+        let today = weekLoader.todayKey
+        guard let tomorrow = weekCalendar.addingDays(1, to: today) else { return }
+        withdrawMorningNotices(pausedOn: [today, tomorrow])
         let id = CoachNotices.morningID(for: tomorrow)
         center.removePendingNotificationRequests(withIdentifiers: [id])
         guard preferences.morningPlan,
+              !weekLoader.isPaused(tomorrow),
               let plan = loader.dayPlan(on: tomorrow),
               let notice = CoachNotices.morningPlan(plan),
               let date = CoachNotices.morningDate(for: tomorrow, preferences: preferences, now: Date()) else { return }
         post(notice, at: date, route: .today)
+    }
+
+    /// Nimmt die Morgen-Mitteilung der Tage zurück, die in der gemeldeten Pause liegen (geplant und schon zugestellt).
+    private func withdrawMorningNotices(pausedOn dates: [String]) {
+        let ids = dates.filter { weekLoader.isPaused($0) }.map(CoachNotices.morningID(for:))
+        guard !ids.isEmpty else { return }
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
+    }
+
+    /// Eine Pause wurde gemeldet, geändert oder gelöscht: Mitteilungen und Widget zum neuen Stand bringen.
+    func pauseChanged() {
+        scheduleMorningNotice()
+        updateGlance()
     }
 
     private func post(_ notice: CoachNotice, at date: Date?, route: NotificationRoute) {

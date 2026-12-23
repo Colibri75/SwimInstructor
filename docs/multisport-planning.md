@@ -193,9 +193,13 @@ langsamer. Bei Wettkämpfen mit mehreren Disziplinen 3 bis 12 min Wechsel. Steht
 
 **Gemeldete Pause in den Tagen:** Unabhängig von ihrer Länge geht die zuletzt gemeldete Pause als `reported_pause`
 (Art, erster und letzter Tag, `to` fehlt bei einer laufenden) im Snapshot mit, solange sie kommt, läuft oder höchstens 7
-Tage vorbei ist. In der App werden ihre Tage zu Tagen ohne Zeit ("Gemeldete Pause", `PlannedDay.isPause`); endet die
-Pause früher oder wird sie gelöscht, kommt das Training zurück (`MultiSportWeekLoader.syncPause`). Pausentage zählen nicht
-als Ausfall. Der Server macht sie unabhängig davon zu Ruhetagen und plant nach Krankheit oder Verletzung so viele Tage nur
+Tage vorbei ist. In der App werden ihre Tage zu Tagen ohne Training, benannt nach dem Grund ("Krank", "Verletzt",
+"Urlaub", sonst "Gemeldete Pause"; `PlannedDay.isPause`, `restTitle`); endet die Pause früher oder wird sie gelöscht,
+kommt das Training zurück (`MultiSportWeekLoader.syncPause`). Pausentage zählen nicht als Ausfall. Liegt heute in der
+Pause, rechnet die App nichts neu: keine Abstimmung der 14 Tage (beim Öffnen und im Hintergrund), keine Vorschau, keine
+Fortschreibung des Gesamtplans, keine Morgen-Mitteilung (eine schon gestellte wird zurückgenommen), keine Wochenbilanz.
+Am ersten Tag danach ist die Abstimmung wieder fällig. Nach Krankheit oder Verletzung ab 7 Tagen kommt die
+Fortschreibung erst nach dem Ende (`PauseReport.reviewIsDue`), bei Urlaub weiter gleich beim Melden. Der Server macht sie unabhängig davon zu Ruhetagen und plant nach Krankheit oder Verletzung so viele Tage nur
 locker und ohne Leistungstest, wie die Pause dauerte, höchstens 7 (`MULTI_RULES.afterPauseEasyMaxDays`).
 
 **Ausfall gestern:** Plant die App die 14 Tage wegen eines Ausfalls neu, bleibt heute nur fest, wenn schon trainiert

@@ -174,6 +174,37 @@ public struct PauseReport: Codable, Equatable, Sendable, Identifiable {
         days(calendar: calendar) >= Self.reviewDays
     }
 
+    /// Krank oder verletzt: Wie lange es dauert und wie es dir danach geht, steht erst am Ende fest.
+    public var waitsForItsEnd: Bool { kind == .sick || kind == .injury }
+
+    /// Ist die Fortschreibung jetzt fällig? Nach Krankheit oder Verletzung erst, wenn die Pause vorbei ist (der Plan
+    /// wird erst danach neu berechnet), sonst gleich beim Melden.
+    public func reviewIsDue(today: String, calendar: Calendar = .current) -> Bool {
+        guard triggersReview(calendar: calendar) else { return false }
+        guard waitsForItsEnd else { return true }
+        guard let to else { return false }
+        return to < today
+    }
+
+    /// So heißen die Tage der Pause im Plan.
+    public var dayLabel: String {
+        switch kind {
+        case .sick: return String(localized: "Krank")
+        case .injury: return String(localized: "Verletzt")
+        case .vacation: return String(localized: "Urlaub")
+        case .other: return String(localized: "Gemeldete Pause")
+        }
+    }
+
+    /// Was Aktuell an einem Tag der Pause statt eines Plans sagt.
+    public var dayNote: String {
+        guard waitsForItsEnd else {
+            return String(localized: "Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf.")
+        }
+        return String(localized: "Gute Besserung!") + " "
+            + String(localized: "Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein.")
+    }
+
     public var problem: String? {
         if let to, to < from { return String(localized: "Das Ende liegt vor dem Anfang.") }
         return nil
@@ -210,8 +241,9 @@ public protocol PauseReportStoring {
 
 public extension PauseReportStoring {
     /// Die gemeldete Pause, die noch eine Fortschreibung auslöst.
-    func pendingReviewReport(calendar: Calendar = .current) -> PauseReport? {
-        guard let report = report(), report.id != reviewedReportID(), report.triggersReview(calendar: calendar) else { return nil }
+    /// Nach Krankheit oder Verletzung erst, wenn sie vorbei ist (`PauseReport.reviewIsDue`).
+    func pendingReviewReport(today: String = PlanFormatting.isoDay(Date()), calendar: Calendar = .current) -> PauseReport? {
+        guard let report = report(), report.id != reviewedReportID(), report.reviewIsDue(today: today, calendar: calendar) else { return nil }
         return report
     }
 }

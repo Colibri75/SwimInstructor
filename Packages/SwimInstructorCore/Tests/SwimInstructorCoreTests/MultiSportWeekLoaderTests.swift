@@ -881,7 +881,9 @@ final class MultiSportWeekLoaderTests: XCTestCase {
         XCTAssertEqual(edits, 1)
         XCTAssertEqual(loader.day(on: "2026-09-29")?.isPause, true)
         XCTAssertEqual(loader.day(on: "2026-10-02")?.isUnavailable, true)
-        XCTAssertEqual(loader.day(on: "2026-10-02")?.focus, "Gemeldete Pause")
+        XCTAssertEqual(loader.day(on: "2026-10-02")?.focus, "Krank")
+        XCTAssertEqual(loader.day(on: "2026-10-02")?.restTitle, "Krank")
+        XCTAssertEqual(loader.day(on: "2026-10-01")?.restTitle, "Keine Zeit")
         XCTAssertEqual(loader.day(on: "2026-10-02")?.target.sessions, [])
         XCTAssertEqual(loader.day(on: "2026-10-01")?.isPause, false)
         // Die Tage der Pause zählen nicht als Ausfall, der Radtest am Montag davor schon.
@@ -903,6 +905,42 @@ final class MultiSportWeekLoaderTests: XCTestCase {
         loader.syncPause()
         XCTAssertEqual(loader.day(on: "2026-09-30")?.isUnavailable, false)
         XCTAssertEqual(loader.day(on: "2026-09-29")?.isPause, false)
+    }
+
+    func testWhileTodayIsInThePauseNothingIsReplannedUntilTheDayAfter() async throws {
+        let provider = FakeProvider()
+        let marker = MemoryMarker()
+        let loader = makeLoader(store: MemoryStore([WeekLoaderV2Data.currentWeek()]), provider: provider, marker: marker)
+        var pause = PauseReport(kind: .sick, from: "2026-09-29", to: nil, reportedAt: TestFixtures.now)
+        loader.pauseProvider = { pause }
+
+        await loader.refreshDaily(stamp: "ziel")
+        XCTAssertNil(loader.backgroundReplanRequest(stamp: "ziel"))
+        XCTAssertTrue(loader.isPausedToday)
+        XCTAssertTrue(provider.requests.isEmpty, "In der Pause fragt die App den Coach nicht")
+        XCTAssertNil(marker.marker, "Der Tag gilt nicht als abgestimmt")
+        XCTAssertEqual(loader.day(on: "2026-10-02")?.restTitle, "Krank")
+
+        // Wieder gesund seit gestern: Heute wird neu abgestimmt, die Tage ab heute haben wieder Training.
+        pause = PauseReport(kind: .sick, from: "2026-09-28", to: "2026-09-29", reportedAt: TestFixtures.now)
+        await loader.refreshDaily(stamp: "ziel")
+        XCTAssertFalse(loader.isPausedToday)
+        XCTAssertEqual(provider.requests.count, 1)
+        XCTAssertEqual(marker.marker, "2026-09-30|ziel")
+        XCTAssertEqual(loader.day(on: "2026-10-02")?.isPause, false)
+    }
+
+    func testAChangedReasonRelabelsThePauseDays() {
+        let loader = makeLoader(store: MemoryStore([WeekLoaderV2Data.currentWeek()]), provider: nil)
+        var pause = PauseReport(kind: .sick, from: "2026-10-01", to: "2026-10-02", reportedAt: TestFixtures.now)
+        loader.pauseProvider = { pause }
+        loader.syncPause()
+        XCTAssertEqual(loader.day(on: "2026-10-01")?.restTitle, "Krank")
+
+        pause = PauseReport(kind: .injury, from: "2026-10-01", to: "2026-10-02", reportedAt: TestFixtures.now)
+        loader.syncPause()
+        XCTAssertEqual(loader.day(on: "2026-10-01")?.restTitle, "Verletzt")
+        XCTAssertEqual(loader.day(on: "2026-10-01")?.isPause, true)
     }
 
     func testAnOngoingPauseCoversEveryNewlyPlannedDay() async throws {

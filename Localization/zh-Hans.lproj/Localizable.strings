@@ -47,7 +47,6 @@
 "%lld Sportarten" = "%lld 项运动";
 "%lld Tage" = "%lld 天";
 "%lld Tage, %@" = "%lld 天，%@";
-"%lld Tage: Kürzere Pausen fängt der Plan der nächsten 14 Tage auf. Ab %lld Tagen schreibt die App den Gesamtplan fort." = "%lld 天：较短的中断由未来 14 天的计划消化。从 %lld 天起，App 会更新总体计划。";
 "%lld Uhr" = "%lld 点";
 "%lld Züge" = "%lld 划";
 "%lld Züge/min" = "%lld 划/min";
@@ -405,7 +404,6 @@
 "Kraft" = "力量";
 "Kraft und Mobilität kommen als kurze Blöcke in die Woche, mit Übungen am Tag. Mit Wetter weicht der Plan bei Gewitter, Sturm oder Glätte nach drinnen aus (dein Ort geht auf etwa 10 km gerundet zum Server). Mit Kalender plant er an vollen Tagen weniger: Es zählt der längste freie Block im Trainingsfenster, Termine selbst bleiben auf dem iPhone." = "力量和灵活性训练会作为简短训练块安排在一周中，当天附带动作。开启天气后，遇到雷雨、暴风或路面结冰时，计划会改到室内（你的位置会粗略到约 10 km 后再发送到服务器）。开启日历后，日程满的日子会安排得更少：以训练时段内最长的空闲时段为准，日程本身只保留在 iPhone 上。";
 "Krank" = "生病";
-"Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein." = "生病、受伤或在度假？中断 7 天及以上时，App 会立即更新总体计划，之后循序渐进地恢复训练。";
 "Krone" = "表冠";
 "Lagen" = "混合泳";
 "Lauf 10 km" = "跑 10 km";
@@ -1078,3 +1076,8 @@
 "Es fehlt ein Leistungswert. Trag ihn im Leistungsprofil ein oder mach einen Test." = "缺少一项运动表现数值。请在运动表现档案中填写或做一次测试。";
 "So bleiben" = "保持现状";
 "Mehr oder weniger trainieren?" = "多练还是少练？";
+"Gute Besserung!" = "早日康复！";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein." = "在暂停结束前，你的教练不会安排训练，也不会发送训练通知。之后会重新制定你的计划，并让你轻松地恢复训练。";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf." = "在暂停结束前，你的教练不会安排训练，也不会发送训练通知。之后会重新制定你的计划。";
+"Ab %lld Tagen schreibt die App danach auch den Gesamtplan fort." = "暂停达到 %lld 天时，应用之后还会更新总体计划。";
+"Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein." = "生病、受伤或在度假？在暂停结束前，你的教练不会安排训练。之后会重新制定你的计划，并让你循序渐进地恢复。";

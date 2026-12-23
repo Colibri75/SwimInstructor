@@ -232,6 +232,13 @@ public struct PlannedDay: Codable, Equatable, Sendable, Identifiable {
 
     public var isRestDay: Bool { sessions.isEmpty }
 
+    /// Was an einem Tag ohne Einheiten steht: der Grund einer gemeldeten Pause ("Krank", "Urlaub", …), "Keine Zeit"
+    /// oder "Ruhetag".
+    public var restTitle: String {
+        if isPause { return focus.isEmpty ? String(localized: "Gemeldete Pause") : focus }
+        return isUnavailable ? String(localized: "Keine Zeit") : String(localized: "Ruhetag")
+    }
+
     /// Geplante Minuten aller Einheiten des Tages.
     public var totalMinutes: Double { sessions.reduce(0) { $0 + $1.minutes } }
 

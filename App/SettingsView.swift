@@ -389,7 +389,7 @@ struct SettingsView: View {
                 LabeledContent("Pause melden", value: pauseReport.map { $0.kind.title } ?? "")
             }
         } footer: {
-            Text("Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein.")
+            Text("Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein.")
         }
     }
 
