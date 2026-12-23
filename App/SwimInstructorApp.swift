@@ -154,6 +154,8 @@ struct SwimInstructorApp: App {
         weekLoader.todayTrainedProvider = { [weak loader] in loader?.hasTrainedToday ?? false }
         // Die Tage einer gemeldeten Pause werden zu Tagen ohne Zeit.
         weekLoader.pauseProvider = { pauseStore.report() }
+        // An einem Tag der Pause sagt Heute, warum kein Training kommt und wann neu geplant wird.
+        loader.restNote = { pauseStore.report().flatMap { $0.contains(PlanFormatting.isoDay(Date())) ? $0.dayNote : nil } }
         reviewRunner.onReviewed = { [weak loader] in await loader?.refreshIfNeeded() }
         weekLoader.equipmentProvider = equipment
         weekLoader.extrasProvider = planningExtras

@@ -47,7 +47,6 @@
 "%lld Sportarten" = "%lld種目";
 "%lld Tage" = "%lld日";
 "%lld Tage, %@" = "%lld日、%@";
-"%lld Tage: Kürzere Pausen fängt der Plan der nächsten 14 Tage auf. Ab %lld Tagen schreibt die App den Gesamtplan fort." = "%lld日：短い休みは次の14日間のプランで吸収します。%lld日以上になると、アプリが全体プランを更新します。";
 "%lld Uhr" = "%lld時";
 "%lld Züge" = "%lldストローク";
 "%lld Züge/min" = "%lldストローク/min";
@@ -405,7 +404,6 @@
 "Kraft" = "筋トレ";
 "Kraft und Mobilität kommen als kurze Blöcke in die Woche, mit Übungen am Tag. Mit Wetter weicht der Plan bei Gewitter, Sturm oder Glätte nach drinnen aus (dein Ort geht auf etwa 10 km gerundet zum Server). Mit Kalender plant er an vollen Tagen weniger: Es zählt der längste freie Block im Trainingsfenster, Termine selbst bleiben auf dem iPhone." = "筋トレとモビリティは短いブロックとして週に組み込み、当日にエクササイズが表示されます。天気をオンにすると、雷雨、強風、路面凍結のときは屋内に切り替えます（位置情報は約10 km単位に丸めてサーバーに送られます）。カレンダーをオンにすると、予定の多い日はトレーニングを減らします：トレーニング時間帯の中で最も長い空き時間が基準になり、予定自体はiPhoneから出ません。";
 "Krank" = "病気";
-"Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein." = "病気、けが、休暇ですか？休止が7日以上になると、アプリはすぐに全体プランを更新し、その後は慎重に再開します。";
 "Krone" = "デジタルクラウン";
 "Lagen" = "個人メドレー";
 "Lauf 10 km" = "ラン 10 km";
@@ -1078,3 +1076,8 @@
 "Es fehlt ein Leistungswert. Trag ihn im Leistungsprofil ein oder mach einen Test." = "パフォーマンス値が不足しています。パフォーマンスプロフィールに入力するか、テストを行いましょう。";
 "So bleiben" = "このまま";
 "Mehr oder weniger trainieren?" = "練習を増やす？減らす？";
+"Gute Besserung!" = "お大事に！";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein." = "休止が終わるまで、コーチはトレーニングを計画せず、トレーニングの通知も送りません。その後、プランを作り直し、軽めに再開します。";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf." = "休止が終わるまで、コーチはトレーニングを計画せず、トレーニングの通知も送りません。その後、プランを作り直します。";
+"Ab %lld Tagen schreibt die App danach auch den Gesamtplan fort." = "%lld日以上の場合、その後で全体プランも更新します。";
+"Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein." = "病気、けが、休暇ですか？休止が終わるまで、コーチはトレーニングを計画しません。その後、プランを作り直し、慎重に再開します。";

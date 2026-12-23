@@ -78,7 +78,7 @@ struct DayEditSheet: View {
         Section("Geplant") {
             if let day = status.day {
                 if day.isUnavailable || day.isRestDay {
-                    Text(day.isUnavailable ? "Keine Zeit" : "Ruhetag")
+                    Text(day.restTitle)
                 } else {
                     ForEach(Array(day.sessions.enumerated()), id: \.offset) { _, session in
                         PlannedSessionLine(session: session)

@@ -47,7 +47,6 @@
 "%lld Sportarten" = "%lld sport";
 "%lld Tage" = "%lld giorni";
 "%lld Tage, %@" = "%lld giorni, %@";
-"%lld Tage: Kürzere Pausen fängt der Plan der nächsten 14 Tage auf. Ab %lld Tagen schreibt die App den Gesamtplan fort." = "%lld giorni: le pause più brevi vengono assorbite dal piano dei prossimi 14 giorni. Da %lld giorni in su l'app aggiorna il piano generale.";
 "%lld Uhr" = "Ore %lld";
 "%lld Züge" = "%lld bracciate";
 "%lld Züge/min" = "%lld bracciate/min";
@@ -405,7 +404,6 @@
 "Kraft" = "Forza";
 "Kraft und Mobilität kommen als kurze Blöcke in die Woche, mit Übungen am Tag. Mit Wetter weicht der Plan bei Gewitter, Sturm oder Glätte nach drinnen aus (dein Ort geht auf etwa 10 km gerundet zum Server). Mit Kalender plant er an vollen Tagen weniger: Es zählt der längste freie Block im Trainingsfenster, Termine selbst bleiben auf dem iPhone." = "Forza e mobilità entrano nella settimana come brevi blocchi, con esercizi nel giorno. Con il meteo, in caso di temporale, tempesta o ghiaccio il piano si sposta al chiuso (la tua posizione arriva al server arrotondata a circa 10 km). Con il calendario pianifica meno nei giorni pieni: conta il blocco libero più lungo nella finestra di allenamento, gli impegni restano sull'iPhone.";
 "Krank" = "Malato";
-"Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein." = "Malato, infortunato o in vacanza? Da 7 giorni di pausa in su l'app aggiorna subito il piano generale e poi riparte con gradualità.";
 "Krone" = "Digital Crown";
 "Lagen" = "Misti";
 "Lauf 10 km" = "Corsa 10 km";
@@ -1078,3 +1076,8 @@
 "Es fehlt ein Leistungswert. Trag ihn im Leistungsprofil ein oder mach einen Test." = "Manca un valore di prestazione. Inseriscilo nel profilo prestazioni o fai un test.";
 "So bleiben" = "Restare così";
 "Mehr oder weniger trainieren?" = "Allenarsi di più o di meno?";
+"Gute Besserung!" = "Guarisci presto!";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein." = "Fino alla fine della pausa il tuo coach non pianifica allenamenti e non invia notifiche di allenamento. Dopo rifà il tuo piano e ti fa riprendere con calma.";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf." = "Fino alla fine della pausa il tuo coach non pianifica allenamenti e non invia notifiche di allenamento. Dopo rifà il tuo piano.";
+"Ab %lld Tagen schreibt die App danach auch den Gesamtplan fort." = "Da %lld giorni in su, dopo l'app aggiorna anche il piano generale.";
+"Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein." = "Malato, infortunato o in vacanza? Fino alla fine della pausa il tuo coach non pianifica allenamenti. Dopo rifà il tuo piano e ti fa riprendere con calma.";

@@ -253,6 +253,8 @@ public final class MultiSportWeekLoader: ObservableObject {
     public func backgroundReplanRequest(wishes: String? = nil, stamp: String = "") -> (request: WeekPlanV2Request, replan: BackgroundReplan)? {
         guard !isLoading, let context = contextProvider() else { return nil }
         syncPause(notify: false)
+        // In der Pause plant der Coach nichts; erst am Tag danach ist die Abstimmung wieder fällig.
+        guard !isPausedToday else { return nil }
         let marker = "\(todayKey)|\(stamp)"
         let signal = pendingAdaptation()
         guard dailyMarker.lastDay() != marker || signal != nil else { return nil }
@@ -303,6 +305,9 @@ public final class MultiSportWeekLoader: ObservableObject {
         let marker = "\(todayKey)|\(stamp)"
         // Erst die gemeldete Pause eintragen: Ihre Tage zählen nicht als Ausfall. Heute zieht danach das Laden nach.
         syncPause(notify: false)
+        // In der Pause plant der Coach nichts; am ersten Tag danach ist die Abstimmung wieder fällig (der Tag ist noch
+        // nicht abgestimmt) und plant vom Stand nach der Pause aus, nach Krankheit erst locker.
+        guard !isPausedToday else { return }
         let signal = pendingAdaptation()
         guard dailyMarker.lastDay() != marker || signal != nil else { return }
         if await planNextDays(wishes: wishes, reason: signal?.reason ?? .daily) {
@@ -352,11 +357,23 @@ public final class MultiSportWeekLoader: ObservableObject {
 
     // MARK: - Gemeldete Pause
 
+    /// Liegt heute in der gemeldeten Pause? Dann stimmt die App die nächsten Tage nicht neu ab (weder beim Öffnen noch im
+    /// Hintergrund): Neu berechnet wird erst am ersten Tag danach, mit dem Stand nach der Pause.
+    public var isPausedToday: Bool {
+        isPaused(todayKey)
+    }
+
+    public func isPaused(_ date: String) -> Bool {
+        pauseProvider()?.contains(date) == true
+    }
+
     /// Trägt die gemeldete Pause in die Tage ein: Ihre Tage werden zu Tagen ohne Zeit ("Gemeldete Pause"), Tage einer
     /// beendeten oder gelöschten Pause bekommen ihr Training zurück. Mit `notify` ziehen Heute und die Watch nach.
     public func syncPause(notify: Bool = true) {
         let pause = pauseProvider()
-        let updated = weeks.map { week in MultiSportWeekEditor.applyPause(week, inPause: { date in pause?.contains(date) == true }) }
+        let updated = weeks.map { week in
+            MultiSportWeekEditor.applyPause(week, inPause: { date in pause?.contains(date) == true }, label: pause?.dayLabel)
+        }
         guard updated != weeks else { return }
         save(updated)
         if notify { onEdit() }

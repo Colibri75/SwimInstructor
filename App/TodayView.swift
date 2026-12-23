@@ -241,7 +241,7 @@ struct TodayView: View {
                     }
                     .accessibilityElement(children: .combine)
                     if entry.isUnavailable || entry.isRestDay || entry.sessions.isEmpty {
-                        Text(entry.isUnavailable ? "Keine Zeit" : "Ruhetag")
+                        Text(entry.restTitle)
                             .font(.title.weight(.heavy))
                     } else {
                         ForEach(Array(entry.sessions.enumerated()), id: \.offset) { _, session in

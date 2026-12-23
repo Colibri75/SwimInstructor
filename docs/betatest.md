@@ -137,7 +137,8 @@ Je eine Einheit, danach in der Fitness-App Strecke, Karte und Herzfrequenz prüf
 
 - [ ] Feedback zum Gesamtplan ("weniger Laufen im Winter"): Änderungen werden aufgelistet
 - [ ] Ziel ändern (Feinjustierung sofort, neues Ziel höchstens alle 7 Tage): neuer Gesamtplan
-- [ ] Pause melden (krank, 7 Tage): Fortschreibung, danach behutsamer Wiedereinstieg
+- [ ] Krank melden ab heute: Plan, Aktuell und Watch zeigen "Krank" ohne Training, keine Morgen-Mitteilung; am Tag
+      nach dem Ende plant der Coach neu (ab 7 Tagen mit Fortschreibung), behutsamer Wiedereinstieg
 - [ ] Pause melden (Urlaub nächste Woche): Die Tage stehen im Plan als "Gemeldete Pause"; Meldung löschen bringt das
       Training zurück. Nach "krank" mit Ende sind die ersten Tage danach nur locker
 - [ ] Eine Einheit ausfallen lassen: Am nächsten Morgen darf sich auch ein schon geholter Plan für heute noch ändern

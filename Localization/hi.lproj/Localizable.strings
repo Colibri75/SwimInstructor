@@ -47,7 +47,6 @@
 "%lld Sportarten" = "%lld स्पोर्ट";
 "%lld Tage" = "%lld दिन";
 "%lld Tage, %@" = "%lld दिन, %@";
-"%lld Tage: Kürzere Pausen fängt der Plan der nächsten 14 Tage auf. Ab %lld Tagen schreibt die App den Gesamtplan fort." = "%lld दिन: छोटे ब्रेक अगले 14 दिनों का प्लान संभाल लेता है। %lld दिन या ज़्यादा होने पर ऐप पूरा प्लान अपडेट करता है।";
 "%lld Uhr" = "%lld बजे";
 "%lld Züge" = "%lld स्ट्रोक";
 "%lld Züge/min" = "%lld स्ट्रोक/min";
@@ -405,7 +404,6 @@
 "Kraft" = "स्ट्रेंथ";
 "Kraft und Mobilität kommen als kurze Blöcke in die Woche, mit Übungen am Tag. Mit Wetter weicht der Plan bei Gewitter, Sturm oder Glätte nach drinnen aus (dein Ort geht auf etwa 10 km gerundet zum Server). Mit Kalender plant er an vollen Tagen weniger: Es zählt der längste freie Block im Trainingsfenster, Termine selbst bleiben auf dem iPhone." = "स्ट्रेंथ और मोबिलिटी सप्ताह में छोटे ब्लॉक के रूप में आती हैं, उसी दिन की एक्सरसाइज़ के साथ। मौसम चालू होने पर प्लान आँधी-तूफ़ान, तेज़ हवा या फिसलन में इनडोर चला जाता है (आपकी लोकेशन लगभग 10 km तक राउंड करके सर्वर को भेजी जाती है)। कैलेंडर चालू होने पर व्यस्त दिनों में वह कम प्लान करता है: ट्रेनिंग विंडो का सबसे लंबा ख़ाली ब्लॉक गिना जाता है, अपॉइंटमेंट iPhone पर ही रहते हैं।";
 "Krank" = "बीमार";
-"Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein." = "बीमार, चोटिल या छुट्टी पर? 7 दिन या ज़्यादा के ब्रेक पर ऐप तुरंत पूरा प्लान अपडेट करता है और उसके बाद धीरे-धीरे फिर से शुरू करता है।";
 "Krone" = "क्राउन";
 "Lagen" = "मेडले";
 "Lauf 10 km" = "10 km रन";
@@ -1078,3 +1076,8 @@
 "Es fehlt ein Leistungswert. Trag ihn im Leistungsprofil ein oder mach einen Test." = "एक प्रदर्शन मान कम है। उसे प्रदर्शन प्रोफ़ाइल में दर्ज करें या टेस्ट करें।";
 "So bleiben" = "ऐसे ही रखें";
 "Mehr oder weniger trainieren?" = "ज़्यादा या कम ट्रेनिंग?";
+"Gute Besserung!" = "जल्दी ठीक हो जाइए!";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein." = "ब्रेक खत्म होने तक आपका कोच कोई ट्रेनिंग प्लान नहीं करता और ट्रेनिंग की कोई सूचना नहीं भेजता। उसके बाद वह आपका प्लान नए सिरे से बनाता है और आपको धीरे-धीरे वापस शुरू कराता है।";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf." = "ब्रेक खत्म होने तक आपका कोच कोई ट्रेनिंग प्लान नहीं करता और ट्रेनिंग की कोई सूचना नहीं भेजता। उसके बाद वह आपका प्लान नए सिरे से बनाता है।";
+"Ab %lld Tagen schreibt die App danach auch den Gesamtplan fort." = "%lld दिन या उससे ज़्यादा होने पर, ऐप उसके बाद पूरा प्लान भी अपडेट करता है।";
+"Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein." = "बीमार, चोटिल या छुट्टी पर? ब्रेक खत्म होने तक आपका कोच कोई ट्रेनिंग प्लान नहीं करता। उसके बाद वह आपका प्लान नए सिरे से बनाता है और आपको धीरे-धीरे वापस शुरू कराता है।";

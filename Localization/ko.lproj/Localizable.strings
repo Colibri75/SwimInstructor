@@ -47,7 +47,6 @@
 "%lld Sportarten" = "종목 %lld개";
 "%lld Tage" = "%lld일";
 "%lld Tage, %@" = "%lld일, %@";
-"%lld Tage: Kürzere Pausen fängt der Plan der nächsten 14 Tage auf. Ab %lld Tagen schreibt die App den Gesamtplan fort." = "%lld일: 짧은 휴식은 다음 14일 계획에서 흡수해요. %lld일 이상이면 앱이 전체 계획을 업데이트해요.";
 "%lld Uhr" = "%lld시";
 "%lld Züge" = "%lld 스트로크";
 "%lld Züge/min" = "%lld 스트로크/min";
@@ -405,7 +404,6 @@
 "Kraft" = "근력";
 "Kraft und Mobilität kommen als kurze Blöcke in die Woche, mit Übungen am Tag. Mit Wetter weicht der Plan bei Gewitter, Sturm oder Glätte nach drinnen aus (dein Ort geht auf etwa 10 km gerundet zum Server). Mit Kalender plant er an vollen Tagen weniger: Es zählt der längste freie Block im Trainingsfenster, Termine selbst bleiben auf dem iPhone." = "근력과 가동성 운동은 짧은 블록으로 주간에 들어가고, 당일에 운동 내용이 나와요. 날씨를 켜면 뇌우, 폭풍, 빙판길일 때 실내로 바꿔요(위치는 약 10 km 단위로 반올림해 서버로 보내요). 캘린더를 켜면 바쁜 날에는 덜 계획해요. 훈련 시간대 안의 가장 긴 빈 시간을 기준으로 하며, 일정 자체는 iPhone에만 남아요.";
 "Krank" = "아픔";
-"Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein." = "아프거나, 다쳤거나, 휴가 중인가요? 7일 이상 쉬면 앱이 전체 계획을 바로 업데이트하고, 그 후 천천히 다시 시작해요.";
 "Krone" = "크라운";
 "Lagen" = "개인 혼영";
 "Lauf 10 km" = "달리기 10 km";
@@ -1078,3 +1076,8 @@
 "Es fehlt ein Leistungswert. Trag ihn im Leistungsprofil ein oder mach einen Test." = "퍼포먼스 값이 없어요. 퍼포먼스 프로필에 입력하거나 테스트를 해 보세요.";
 "So bleiben" = "그대로 유지";
 "Mehr oder weniger trainieren?" = "더 할까요, 덜 할까요?";
+"Gute Besserung!" = "빨리 나으세요!";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein." = "휴식이 끝날 때까지 코치는 훈련을 계획하지 않고 훈련 알림도 보내지 않습니다. 그 후 플랜을 새로 짜고 가볍게 다시 시작합니다.";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf." = "휴식이 끝날 때까지 코치는 훈련을 계획하지 않고 훈련 알림도 보내지 않습니다. 그 후 플랜을 새로 짭니다.";
+"Ab %lld Tagen schreibt die App danach auch den Gesamtplan fort." = "%lld일 이상이면 그 후 전체 플랜도 업데이트합니다.";
+"Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein." = "아프거나 다쳤거나 휴가 중인가요? 휴식이 끝날 때까지 코치는 훈련을 계획하지 않습니다. 그 후 플랜을 새로 짜고 천천히 다시 시작합니다.";

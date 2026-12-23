@@ -106,6 +106,9 @@ public final class MultiSportTodayLoader: ObservableObject {
 
     public var todayKey: String { PlanFormatting.isoDay(now(), calendar: calendar) }
 
+    /// Was Heute an einem Ruhetag sagt, wenn er einen besonderen Grund hat (gemeldete Pause); `nil`: der übliche Satz.
+    public var restNote: @MainActor () -> String? = { nil }
+
     public var isLoading: Bool { isLoadingHealth || isPreparing || isLoadingPlan }
 
     /// Ist der angezeigte Plan einer von heute, den Claude (oder der Server-Cache) erzeugt hat?
@@ -361,7 +364,7 @@ public final class MultiSportTodayLoader: ObservableObject {
         guard let target = dayTarget(), target.sessions.isEmpty, (target.extras ?? []).isEmpty else { return nil }
         var rest = DayPlanV2Response(
             source: .cache, date: todayKey, generatedAt: now(), stale: false,
-            plan: DayPlanV2(rationale: String(localized: "Heute ist laut Plan kein Training vorgesehen. Erhol dich gut."), sessions: [])
+            plan: DayPlanV2(rationale: restNote() ?? String(localized: "Heute ist laut Plan kein Training vorgesehen. Erhol dich gut."), sessions: [])
         )
         rest.requestedTarget = target
         return rest

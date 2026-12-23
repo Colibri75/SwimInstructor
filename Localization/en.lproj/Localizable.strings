@@ -47,7 +47,6 @@
 "%lld Sportarten" = "%lld sports";
 "%lld Tage" = "%lld days";
 "%lld Tage, %@" = "%lld days, %@";
-"%lld Tage: Kürzere Pausen fängt der Plan der nächsten 14 Tage auf. Ab %lld Tagen schreibt die App den Gesamtplan fort." = "%lld days: The plan for the next 14 days absorbs shorter breaks. From %lld days on, the app updates the overall plan.";
 "%lld Uhr" = "%lld:00";
 "%lld Züge" = "%lld strokes";
 "%lld Züge/min" = "%lld strokes/min";
@@ -405,7 +404,6 @@
 "Kraft" = "Strength";
 "Kraft und Mobilität kommen als kurze Blöcke in die Woche, mit Übungen am Tag. Mit Wetter weicht der Plan bei Gewitter, Sturm oder Glätte nach drinnen aus (dein Ort geht auf etwa 10 km gerundet zum Server). Mit Kalender plant er an vollen Tagen weniger: Es zählt der längste freie Block im Trainingsfenster, Termine selbst bleiben auf dem iPhone." = "Strength and mobility are added to the week as short blocks, with exercises on the day. With weather, the plan moves indoors during thunderstorms, storms, or icy conditions (your location is sent to the server rounded to about 10 km). With calendar, it plans less on busy days: the longest free block in the training window counts, and the events themselves stay on your iPhone.";
 "Krank" = "Sick";
-"Krank, verletzt oder im Urlaub? Ab 7 Tagen Pause schreibt die App den Gesamtplan gleich fort und steigt danach behutsam wieder ein." = "Sick, injured, or on vacation? For breaks of 7 days or more, the app updates the overall plan right away and then eases you back in.";
 "Krone" = "Crown";
 "Lagen" = "IM";
 "Lauf 10 km" = "10K run";
@@ -1078,3 +1076,8 @@
 "Es fehlt ein Leistungswert. Trag ihn im Leistungsprofil ein oder mach einen Test." = "A performance value is missing. Enter it in your performance profile or do a test.";
 "So bleiben" = "Keep it";
 "Mehr oder weniger trainieren?" = "Train more or less?";
+"Gute Besserung!" = "Get well soon!";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf und steigt locker wieder ein." = "Until the break is over, your coach plans no training and sends no training notifications. Afterward, they rebuild your plan and ease you back in gently.";
+"Bis zum Ende der Pause plant dein Coach kein Training und schickt keine Mitteilungen zum Training. Danach stellt er deinen Plan neu auf." = "Until the break is over, your coach plans no training and sends no training notifications. Afterward, they rebuild your plan.";
+"Ab %lld Tagen schreibt die App danach auch den Gesamtplan fort." = "From %lld days on, the app also updates the overall plan afterward.";
+"Krank, verletzt oder im Urlaub? Bis die Pause vorbei ist, plant dein Coach kein Training. Danach stellt er deinen Plan neu auf und steigt behutsam wieder ein." = "Sick, injured, or on vacation? Until the break is over, your coach plans no training. Afterward, they rebuild your plan and ease you back in.";

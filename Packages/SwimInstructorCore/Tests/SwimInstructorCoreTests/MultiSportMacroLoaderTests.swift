@@ -699,23 +699,33 @@ final class MultiSportMacroLoaderTests: XCTestCase {
     func testPauseReportsTriggerOnceFromSevenDays() throws {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "PauseTests-\(UUID().uuidString)"))
         let store = UserDefaultsPauseReportStore(defaults: defaults)
-        XCTAssertNil(store.pendingReviewReport(calendar: TestFixtures.utc))
+        XCTAssertNil(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc))
 
         let short = PauseReport(kind: .vacation, from: "2026-09-21", to: "2026-09-26", reportedAt: TestFixtures.now)
         XCTAssertEqual(short.days(calendar: TestFixtures.utc), 6)
         store.setReport(short)
-        XCTAssertNil(store.pendingReviewReport(calendar: TestFixtures.utc))
+        XCTAssertNil(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc))
 
         let week = PauseReport(kind: .sick, from: "2026-09-21", to: "2026-09-27", reportedAt: TestFixtures.now)
         store.setReport(week)
-        XCTAssertEqual(store.pendingReviewReport(calendar: TestFixtures.utc), week)
+        XCTAssertEqual(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc), week)
         store.markReviewed(week.id)
-        XCTAssertNil(store.pendingReviewReport(calendar: TestFixtures.utc))
+        XCTAssertNil(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc))
 
-        // Eine laufende Pause zählt sofort; eine mit Ende vor dem Anfang wird nicht gespeichert.
+        // Krank oder verletzt: erst, wenn die Pause vorbei ist, nicht schon beim Melden.
+        let sickLong = PauseReport(kind: .sick, from: "2026-09-28", to: "2026-10-06", reportedAt: TestFixtures.now)
+        store.setReport(sickLong)
+        XCTAssertNil(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc))
+        XCTAssertNil(store.pendingReviewReport(today: "2026-10-06", calendar: TestFixtures.utc))
+        XCTAssertEqual(store.pendingReviewReport(today: "2026-10-07", calendar: TestFixtures.utc), sickLong)
+
+        // Laufend: Urlaub zählt sofort, eine Verletzung erst mit ihrem Ende; eine mit Ende vor dem Anfang wird nicht gespeichert.
+        let vacation = PauseReport(kind: .vacation, from: "2026-09-29", to: nil, reportedAt: TestFixtures.now)
+        store.setReport(vacation)
+        XCTAssertEqual(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc), vacation)
         let ongoing = PauseReport(kind: .injury, from: "2026-09-29", to: nil, reportedAt: TestFixtures.now)
         store.setReport(ongoing)
-        XCTAssertEqual(store.pendingReviewReport(calendar: TestFixtures.utc), ongoing)
+        XCTAssertNil(store.pendingReviewReport(today: "2026-09-30", calendar: TestFixtures.utc))
         store.setReport(PauseReport(kind: .other, from: "2026-09-29", to: "2026-09-20", reportedAt: TestFixtures.now))
         XCTAssertEqual(store.report(), ongoing)
         store.setReport(nil)

@@ -25,6 +25,8 @@ final class MacroReviewRunner: ObservableObject {
     /// Startet die Fortschreibung, wenn eine fällig ist und gerade keine läuft. Kehrt sofort zurück.
     func startIfDue(reading: AthleteStateReading) {
         guard task == nil else { return }
+        // In der gemeldeten Pause wird nichts neu berechnet, auch nicht die Fortschreibung alle zwei Wochen.
+        guard pauseStore.report()?.contains(PlanFormatting.isoDay(Date())) != true else { return }
         let pause = pauseStore.pendingReviewReport()
         guard macroLoader.pendingReviewReason(pause: pause) != nil else { return }
         requestNotificationPermission()
